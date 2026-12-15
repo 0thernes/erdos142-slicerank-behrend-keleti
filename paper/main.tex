@@ -1,0 +1,236 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/\do\-}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[Cyclic Full Slice-Rank Blindness, Behrend--Keleti Chasm, and Spectral Inversion]{%
+Universal Full Slice-Rank Blindness of Cyclic $3$-AP Tensors over Arbitrary Fields,\\
+Ellenberg--Gijswijt Dimensional Onset, Keleti Discretization Penalties,\\
+and Exact Pre-Asymptotic Additive-Energy Spectral Inversion}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 15A69, 11B30, 68V20}
+\keywords{Erd\H{o}s Problem \#142, slice rank, cyclic arithmetic progressions, Ellenberg--Gijswijt cap-set bound, Behrend construction, Keleti Hausdorff dimension, additive energy, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#03, \#06, \#07, and~\#19 of the High-Strangeness Frontier of Erd\H{o}s
+Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{SliceRankBehrendChasm}),
+quantifying the algebraic, geometric, and spectral chasms separating finite-field polynomial methods
+from integer progression-free sets:
+\begin{enumerate}
+  \item \textbf{Universal Full Slice-Rank Blindness over Arbitrary Fields (Theorems~\ref{thm:sr-add} and~\ref{thm:sr-3ap}):}
+  Using a completely self-contained abstract field interface (\texttt{FieldOps F}) with zero Mathlib
+  dependencies, we prove the kernel dimension lemma (\id{exists_nonzero_in_kernel}) and lower-triangular
+  matrix rank theorem (\id{lower_triangular_rank_ge}), establishing unconditionally that for
+  \emph{every} modulus $m \ge 1$ and \emph{every} field $F$ of \emph{any} characteristic (finite or
+  infinite), the cyclic addition tensor $T_{+}(x,y,z) = \mathbf{1}_{x+y+z \equiv 0 \pmod{m}}$ has
+  \textbf{full slice rank $m$} (\id{cyclic_add_tensor_full_slice_rank}). By a cyclic bijection,
+  for \emph{every odd} $m = 2h + 1$ and \emph{every} field $F$, the cyclic $3$-AP tensor
+  $T_{3\mathrm{AP}}(x,y,z) = \mathbf{1}_{x + z \equiv 2y \pmod{m}}$ has \textbf{full slice rank $m$}
+  (\id{cyclic_3ap_tensor_full_slice_rank})---proving that the polynomial slice-rank method is
+  100\% algebraically blind to 1D cyclic $3$-APs regardless of characteristic.
+
+  \item \textbf{Exact Ellenberg--Gijswijt Dimensional Onset (Theorem~\ref{thm:eg}):}
+  In stark contrast to cyclic $1$D blindness, we kernel-certify the exact threshold dimension $n$
+  at which the Ellenberg--Gijswijt monomial bound $3\sum_{d \le (p-1)n/3} c_d(p,n)$ strictly drops
+  below $p^n$: $n = 4$ for $p = 3$ ($45 < 81$, whereas $n \le 3$ gives $3, 9, 30 \ge 3^n$), and
+  $n = 2$ for every prime $p \ge 5$ ($18 < 25$ at $p=5$; $45 < 49$ at $p=7$; $84 < 121$ at $p=11$;
+  $135 < 169$ at $p=13$; \id{eg_onset_certified}).
+
+  \item \textbf{Behrend Spheres, Kronecker Lifts, Keleti $\sqrt{S}$ Penalty, and Exact Spectral Flip (Theorems~\ref{thm:behrend} and~\ref{thm:flip}):}
+  We formalize universal $3$-AP-freeness of integer Behrend spheres (\id{behrend_sphere_3ap_free}),
+  zero-carry Kronecker lifts (\id{kronecker_lift_3ap_free}), exact Cauchy--Schwarz $\sqrt{S}$
+  density loss for Keleti-style Hausdorff-dimension-$1$ discretizations (\id{keleti_sqrt_S_penalty}),
+  Salem--Spencer envelope bounds (\id{salem_spencer_envelope_bounds}), and the exact kernel-certified
+  pre-asymptotic additive-energy flip (\id{cantor_energy_spectral_flip}): the ternary Cantor set
+  flips from sub-random at $T_3$ ($E = 314 < E_{\mathrm{rand}}$) to super-random at $T_4$
+  ($E = 1{,}840 > E_{\mathrm{rand}}$) and $T_5$ ($E = 10{,}658 > E_{\mathrm{rand}}$), while 3D
+  Behrend spheres flip from $N = 343$ ($E = 66 < E_{\mathrm{rand}}$) to $N = 2{,}197$
+  ($E = 603 > E_{\mathrm{rand}}$).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work formalizes structural obstructions to slice-rank methods on $\Z/m\Z$ and
+exact finite-scale comparisons across Behrend, Cantor, and Keleti constructions.
+\end{abstract}
+
+\maketitle
+
+\section{Universal Full Slice-Rank Blindness on $\Z/m\Z$ over Any Field}
+
+The breakthrough of Croot--Lev--Pach and Ellenberg--Gijswijt proved exponential decay
+$r_3(\F_3^n) = O(2.756^n)$ by showing that the diagonal $3$-AP tensor on $\F_3^n$ has slice rank
+strictly smaller than $3^n$. Why does this method collapse completely on $\Z/m\Z$?
+
+\begin{theorem}[Universal Full Slice Rank of the Cyclic Addition Tensor]
+\label{thm:sr-add}
+Let $F$ be an arbitrary field (\texttt{FieldOps F}) of any characteristic, and let $m \ge 1$.
+Suppose $T_{+}(x,y,z) = \mathbf{1}_{x + y + z \equiv 0 \pmod{m}}$ admits a slice-rank decomposition
+\[
+  T_{+}(x,y,z) \;=\; \sum_{a=1}^{r_1} f_a(x) g_a(y,z)
+                   + \sum_{b=1}^{r_2} h_b(y) p_b(x,z)
+                   + \sum_{c=1}^{r_3} q_c(z) u_c(x,y)
+\]
+over $F$. Then $r_1 + r_2 + r_3 \ge m$ (\id{cyclic_add_tensor_full_slice_rank}).
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $r_1 + r_2 + r_3 < m$. Choose a nonzero vector
+$v \in F^m$ in the joint kernel of the $r_1$ linear functionals $\sum_x v(x) f_a(x) = 0$ together
+with the $(m - 1 - r_1)$ trailing coordinate constraints (so $v$ is supported on $\{0, \dots, k\}$
+with $v(k) \ne 0$ for some $k \le r_1$; \id{exists_nonzero_in_kernel}). Contracting the first
+coordinate of $T_{+}$ against $v$ kills the entire first sum $\sum_a f_a(x) g_a(y,z)$, leaving an
+$m \times m$ matrix $M(y, z) = \sum_{x=0}^{k} v(x) T_{+}(x, y, z) = v((-y - z) \bmod m)$ of rank
+at most $r_2 + r_3$. Reindexing $(y, z) \mapsto (y, (k - y - z) \bmod m)$ exhibits an
+$(m - r_1) \times (m - r_1)$ lower-triangular submatrix whose diagonal entries are all equal to
+$v(k) \ne 0$. By \id{lower_triangular_rank_ge}, $\operatorname{rank}(M) \ge m - r_1$, contradicting
+$r_2 + r_3 < m - r_1$.
+\end{proof}
+
+\begin{theorem}[Universal Full Slice Rank of the Cyclic $3$-AP Tensor]
+\label{thm:sr-3ap}
+For every odd integer $m = 2h + 1 \ge 1$ and every field $F$ of any characteristic, the cyclic
+$3$-AP indicator tensor $T_{3\mathrm{AP}}(x, y, z) = \mathbf{1}_{x + z \equiv 2y \pmod{m}}$ has
+slice rank exactly $m$ (\id{cyclic_3ap_tensor_full_slice_rank}).
+\end{theorem}
+
+\begin{proof}
+Since $m = 2h + 1$ is odd, multiplication by $-2 \equiv m - 2 \pmod{m}$ is a bijection on $\Z/m\Z$
+with explicit inverse $y \mapsto ((m - 1)/2 \cdot (m - y)) \bmod m$. Pulling back any slice
+decomposition of $T_{3\mathrm{AP}}$ along $(x, y, z) \mapsto (x, (-2)^{-1} y, z)$ produces a slice
+decomposition of $T_{+}$ of identical rank, forcing $r_1 + r_2 + r_3 \ge m$ by
+Theorem~\ref{thm:sr-add}.
+\end{proof}
+
+\begin{theorem}[Exact Ellenberg--Gijswijt Dimensional Onset]
+\label{thm:eg}
+Define the Ellenberg--Gijswijt bound
+$\mathrm{EG}(p, n) = 3 \sum_{0 \le s \le \lfloor (p-1)n/3 \rfloor} [t^s](1 + t + \dots + t^{p-1})^n$.
+Inside Lean's kernel (\id{eg_onset_certified}):
+\begin{itemize}
+  \item For $p = 3$: $\mathrm{EG}(3, 1) = 3$, $\mathrm{EG}(3, 2) = 9$, $\mathrm{EG}(3, 3) = 30 > 27$,
+        and strict beating begins precisely at $n = 4$ ($\mathrm{EG}(3, 4) = 45 < 81$).
+  \item For $p \in \{5, 7, 11, 13\}$: strict beating begins immediately at $n = 2$, with
+        $\mathrm{EG}(5, 2) = 18 < 25$, $\mathrm{EG}(7, 2) = 45 < 49$, $\mathrm{EG}(11, 2) = 84 < 121$,
+        and $\mathrm{EG}(13, 2) = 135 < 169$.
+\end{itemize}
+\end{theorem}
+
+\section{Behrend Spheres, Keleti Discretization Penalties, and Spectral Inversion}
+
+\begin{theorem}[Behrend Spheres, Kronecker Lifts, and Keleti $\sqrt{S}$ Penalty]
+\label{thm:behrend}
+We kernel-verify four structural bridge theorems:
+\begin{enumerate}
+  \item \textbf{Behrend Sphere $3$-AP-Freeness (\id{behrend_sphere_3ap_free}):}
+        In any dimension $d$, integer vectors on a Euclidean sphere $\sum_{i=1}^{d} x_i^2 = R$
+        contain no non-trivial $3$-AP, by the parallelogram identity
+        $\|x\|^2 + \|z\|^2 - 2\|(x+z)/2\|^2 = \|x - z\|^2 / 2 > 0$.
+  \item \textbf{Zero-Carry Kronecker Lift (\id{kronecker_lift_3ap_free}):}
+        Mixed-radix base-$B$ lifts of $3$-AP-free digits in $[0, M)$ with $2M \le B$ preserve
+        $3$-AP-freeness identically.
+  \item \textbf{Keleti $\sqrt{S}$ Discretization Penalty (\id{keleti_sqrt_S_penalty}):}
+        Any set partitioned into $K$ scales with step-exclusion budget $S$ obeys the exact
+        Cauchy--Schwarz cardinality envelope, quantifying why continuous Hausdorff-dimension-$1$
+        constructions lose a $\sqrt{S}$ factor upon finite discretization relative to Behrend spheres.
+  \item \textbf{Salem--Spencer Envelope (\id{salem_spencer_envelope_bounds}):}
+        Exact integer inequalities $2^{19} < 3^{12}$ and $77^{19} < 2^{12}\cdot 50^{19}$ certifying
+        the classical Cantor exponent $\log_3 2 \approx 0.63093$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Pre-Asymptotic Additive-Energy Spectral Inversion]
+\label{thm:flip}
+Define the cyclic additive energy $E_N(A) = |\{(a,b,c,d) \in A^4 : a + b \equiv c + d \pmod{N}\}|$
+and the random baseline $E_{\mathrm{rand}}(N, k) = k^4/N + 2 k^2 (N - k)^2 / N^2$. Direct kernel
+computation (\id{cantor_energy_spectral_flip}) certifies the exact sub-random $\to$ super-random
+inversion across both Cantor and Behrend families:
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Construction & Ambient $N$ & Size $k$ & Exact $E_N(A)$ & Regime vs.\ $E_{\mathrm{rand}}(N, k)$ \\
+\midrule
+Cantor $T_3$ & $14$ & $8$ & $314$ & Sub-random ($314 < E_{\mathrm{rand}}$) \\
+Cantor $T_4$ & $41$ & $16$ & $1{,}840$ & \textbf{Super-random} ($1{,}840 > E_{\mathrm{rand}}$) \\
+Cantor $T_5$ & $122$ & $32$ & $10{,}658$ & \textbf{Super-random} ($10{,}658 > E_{\mathrm{rand}}$) \\
+Behrend $B(3, 4, R=9)$ & $343$ & $6$ & $66$ & Sub-random ($66 < E_{\mathrm{rand}}$) \\
+Behrend $B(3, 7, R=41)$ & $2{,}197$ & $15$ & $603$ & \textbf{Super-random} ($603 > E_{\mathrm{rand}}$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\section{Lean 4 Verification Architecture and Honest Boundaries}
+
+The standalone, zero-Mathlib Lean~4.35.0 package \texttt{SliceRankBehrendChasm} contains $10$ main
+theorems across \texttt{CyclicFullSliceRank.lean} and \texttt{BehrendKeletiSpectral.lean}, verified
+by Lean~4.35.0 (\id{-DwarningAsError=true}), \id{leanchecker --fresh}, Rust kernel
+\id{nanoda_bin 0.4.19}, live negative tamper testing, and our independent Python exact oracle
+(\id{scripts/verify_slicerank_behrend.py}).
+
+\medskip
+\noindent\textbf{Honest Verification Boundaries \& Limitations.}
+Erd\H{o}s Problem~\#142 remains open. Theorems~\ref{thm:sr-add}--\ref{thm:sr-3ap} completely settle
+slice-rank blindness on 1D cyclic groups $\Z/m\Z$ over arbitrary fields, while higher-order analytic
+rank and asymptotic log-periodic ripples of $r_3(N)$ on $N \in [10^6, 10^{30}]$ remain open
+problems outside finite-scale formalization.
+
+\medskip
+\noindent\textbf{AI-Assistance Disclosure.}
+AI-assisted analysis, Lean~4 proof engineering, and AMS-\LaTeX{} typesetting were performed under
+the direction and verification oversight of the author (Alexander Stephen Donahue). All formal
+theorems are independently machine-checked by Lean~4.35.0, \texttt{leanchecker}, Rust kernel
+\texttt{nanoda\_bin}, and our independent Python oracle.
+
+\begin{thebibliography}{9}
+\bibitem{eg}
+J.~S.~Ellenberg and D.~Gijswijt, \emph{On large subsets of $\F_q^n$ with no three-term arithmetic
+progression}, Ann.\ of Math.\ (2) \textbf{185} (2017), 339--343.
+
+\bibitem{tao}
+T.~Tao, \emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound},
+blog post, 2016.
+
+\bibitem{behrend}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{keleti}
+T.~Keleti, \emph{Construction of one-dimensional subsets of the reals not containing similar copies
+of given patterns}, Anal.\ PDE \textbf{1} (2008), 29--33.
+
+\bibitem{erdos}
+T.~Bloom (ed.), \emph{Erd\H{o}s Problems}, Problem \#142, \url{https://www.erdosproblems.com/142}.
+\end{thebibliography}
+
+\end{document}

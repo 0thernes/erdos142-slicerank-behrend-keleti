@@ -1,0 +1,30 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: SliceRankBehrendChasm ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\16_slicerank_behrend_keleti_chasm
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (1.17s)
+'SliceRankBehrendChasm.CyclicSliceRank.exists_nonzero_in_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.lower_triangular_rank_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.cyclic_add_tensor_full_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.cyclic_3ap_tensor_full_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.eg_onset_certified' depends on axioms: [propext]
+'SliceRankBehrendChasm.BehrendKeleti.behrend_sphere_3ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.kronecker_lift_3ap_free' depends on axioms: [propext, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.keleti_sqrt_S_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.salem_spencer_envelope_bounds' does not depend on any axioms
+'SliceRankBehrendChasm.BehrendKeleti.cantor_energy_spectral_flip' does not depend on any axioms
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (1.09s)
+[PASS] leanchecker --fresh SliceRankBehrendChasm: exit=0 (55.09s)
+[PASS] leanexport (19,623,423 B in 2.11s) -> nanoda_bin 0.4.19 (Rust kernel, 10 decls, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (3.65s)
+       nanoda output: Checked 4401 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 1.32s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
+[PASS] Independent Python oracle: exit=0 (0.10s)

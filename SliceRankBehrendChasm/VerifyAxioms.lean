@@ -1,0 +1,12 @@
+import SliceRankBehrendChasm
+
+#print axioms SliceRankBehrendChasm.CyclicSliceRank.exists_nonzero_in_kernel
+#print axioms SliceRankBehrendChasm.CyclicSliceRank.lower_triangular_rank_ge
+#print axioms SliceRankBehrendChasm.CyclicSliceRank.cyclic_add_tensor_full_slice_rank
+#print axioms SliceRankBehrendChasm.CyclicSliceRank.cyclic_3ap_tensor_full_slice_rank
+#print axioms SliceRankBehrendChasm.CyclicSliceRank.eg_onset_certified
+#print axioms SliceRankBehrendChasm.BehrendKeleti.behrend_sphere_3ap_free
+#print axioms SliceRankBehrendChasm.BehrendKeleti.kronecker_lift_3ap_free
+#print axioms SliceRankBehrendChasm.BehrendKeleti.keleti_sqrt_S_penalty
+#print axioms SliceRankBehrendChasm.BehrendKeleti.salem_spencer_envelope_bounds
+#print axioms SliceRankBehrendChasm.BehrendKeleti.cantor_energy_spectral_flip

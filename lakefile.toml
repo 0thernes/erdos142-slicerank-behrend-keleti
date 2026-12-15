@@ -1,0 +1,7 @@
+name = "SliceRankBehrendChasm"
+version = "1.0.0"
+defaultTargets = ["SliceRankBehrendChasm"]
+
+[[lean_lib]]
+name = "SliceRankBehrendChasm"
+moreLeanArgs = ["-DautoImplicit=false"]

@@ -1,0 +1,18 @@
+'SliceRankBehrendChasm.CyclicSliceRank.exists_nonzero_in_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.lower_triangular_rank_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.cyclic_add_tensor_full_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.cyclic_3ap_tensor_full_slice_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SliceRankBehrendChasm.CyclicSliceRank.eg_onset_certified' depends on axioms: [propext]
+'SliceRankBehrendChasm.BehrendKeleti.behrend_sphere_3ap_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.kronecker_lift_3ap_free' depends on axioms: [propext, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.keleti_sqrt_S_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceRankBehrendChasm.BehrendKeleti.salem_spencer_envelope_bounds' does not depend on any axioms
+'SliceRankBehrendChasm.BehrendKeleti.cantor_energy_spectral_flip' does not depend on any axioms
