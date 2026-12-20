@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
-title: "Universal Full Slice-Rank Blindness of Cyclic 3-AP Tensors over Arbitrary Fields, Ellenberg-Gijswijt Dimensional Onset, Keleti Discretization Penalties, and Exact Pre-Asymptotic Additive-Energy Spectral Inversion"
-version: "1.0.0"
-date-released: "2026-12-15"
+title: "Slice rank of cyclic tensors and progression-free constructions"
+version: "1.0.1"
+commit: "7139d8d236585b6cef01bcbb76200bdb14859771"
+date-released: "2026-12-16"
 authors:
   - family-names: "Donahue"
     given-names: "Alexander Stephen"

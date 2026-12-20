@@ -1,4 +1,11 @@
-# Universal Cyclic Full Slice Rank, Behrend-Keleti Chasm & Spectral Flip
+# Slice rank of cyclic tensors and progression-free constructions
+
+[Release evidence and replication](RELEASE_EVIDENCE.md) · [Library reports](SliceRankBehrendChasm/VerifyAxioms.lean) · [Comparator solution](lean/Solution.lean)
+
+**Scope of the current review.** The tensor and construction results apply to their stated algebraic objects. A full slice rank statement alone supplies no improvement to the extremal interval bounds. The older study below includes historical terminology. The exact theorem statements determine the proof scope. This edition makes no claim of priority or independent peer review.
+
+## Original study
+
 
 **Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-slicerank-behrend-keleti](https://github.com/0thernes/erdos142-slicerank-behrend-keleti)  

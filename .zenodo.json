@@ -1,7 +1,7 @@
 {
-  "title": "Universal Full Slice-Rank Blindness of Cyclic 3-AP Tensors over Arbitrary Fields, Ellenberg-Gijswijt Dimensional Onset, Keleti Discretization Penalties, and Exact Pre-Asymptotic Additive-Energy Spectral Inversion",
+  "title": "Slice rank of cyclic tensors and progression-free constructions",
   "upload_type": "software",
-  "description": "Universal Full Slice-Rank Blindness of Cyclic 3-AP Tensors over Arbitrary Fields, Ellenberg-Gijswijt Dimensional Onset, Keleti Discretization Penalties, and Exact Pre-Asymptotic Additive-Energy Spectral Inversion. Standalone zero-Mathlib Lean 4.35.0 formalization (SliceRankBehrendChasm, 10 kernel-audited main theorems covering Erdős Problem #142 High-Strangeness Anomalies #03, #06, #07, and #19), verified by Lean 4.35.0 (-DwarningAsError=true), official leanchecker --fresh, independent Rust kernel nanoda_bin 0.4.19, live false-proposition tamper rejection, independent non-Lean computational oracle, and automated Ubuntu GitHub Actions CI. Includes frozen AMS-LaTeX white paper PDF, clean arXiv source bundle, SHA-256 checksum manifest, DigiCert RFC 3161 TSA timestamp, and Software Heritage archival snapshot (swh:1:snp:5a67cfa16e641daaaf22d33c6aed0af0dc648115). Authored by Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648; Independent Researcher, Spokane, Washington, USA). Transparent AI-assistance disclosure: AI-assisted mathematical exploration, Lean 4 proof engineering, oracle scripting, and LaTeX typesetting were conducted under human mathematical direction and independent multi-kernel verification. Preprint (not peer reviewed); Erdős Problem #142 remains strictly OPEN. Dual-licensed: Apache-2.0 (Lean proofs, scripts, manifests) and CC-BY-4.0 (manuscripts, PDFs, documentation).",
+  "description": "Slice rank of cyclic tensors and progression-free constructions. Lean 4.35.0 research software. The tensor and construction results apply to their stated algebraic objects. A full slice rank statement alone supplies no improvement to the extremal interval bounds. AI-assisted preprint accompanying a study related to Erdős problem 142. No solution, priority or external peer review is claimed. Code under Apache-2.0 and papers under CC BY 4.0.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -23,11 +23,6 @@
     {
       "identifier": "https://github.com/0thernes/erdos142-slicerank-behrend-keleti",
       "relation": "isSupplementTo",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://archive.softwareheritage.org/swh:1:snp:5a67cfa16e641daaaf22d33c6aed0af0dc648115",
-      "relation": "isIdenticalTo",
       "scheme": "url"
     }
   ],
